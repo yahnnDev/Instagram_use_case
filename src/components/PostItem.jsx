@@ -53,6 +53,33 @@ export default function PostItem({ post }) {
           <div className="absolute left-3 top-3">{postHeader}</div>
         )}
       </div>
+      <div className="mt-3 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <button type="button" className="flex items-center gap-1">
+            <FiHeart size={22} />
+            <span>{post.counts.likes}</span>
+          </button>
+          <button type="button" className="flex items-center gap-1">
+            <FiMessageCircle size={22} />
+            <span>{post.counts.comments}</span>
+          </button>
+          <button type="button" className="flex items-center gap-1">
+            <FiRepeat size={22} />
+            <span>{post.counts.reposts}</span>
+          </button>
+          <button type="button" className="flex items-center gap-1">
+            <FiSend size={22} />
+            <span>{post.counts.shares}</span>
+          </button>
+        </div>
+        <button type="button" aria-label="Salvar publicação">
+          <FiBookmark size={22} />
+        </button>
+      </div>
+      <p className="mt-2 text-sm leading-5">
+        <span className="mr-1 font-semibold">{post.user.username}</span>
+        <span>{post.caption}</span>
+      </p>
     </article>
   );
 }

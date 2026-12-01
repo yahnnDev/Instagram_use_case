@@ -1,17 +1,22 @@
 // #region IMPORTS
 
 // import dos icones da sidebar
+import { FiInstagram, FiPlusSquare, FiMenu } from "react-icons/fi";
+
 import {
-  FiInstagram,
-  FiHome,
-  FiVideo,
-  FiSend,
-  FiSearch,
-  FiHeart,
-  FiPlusSquare,
-  FiUser,
-  FiMenu,
-} from "react-icons/fi";
+  RiHome4Line,
+  RiVideoLine,
+  RiSendPlaneLine,
+  RiSearchLine,
+  RiHeartLine,
+  RiUserLine,
+  RiHome4Fill,
+  RiVideoFill,
+  RiSendPlaneFill,
+  RiSearchFill,
+  RiHeartFill,
+  RiUserFill,
+} from "react-icons/ri";
 
 // importação do componente da sidebar
 import SidebarNavigation from "../components/SidebarNavigation";
@@ -21,6 +26,9 @@ import StoriesBar from "../components/StoriesBar";
 // importação dos dados e do componente de posts
 import { posts } from "../data/posts";
 import PostList from "../components/PostsList";
+// importação dos dados de usuários: usujário logado e sugeridos
+import { users } from "../data/users";
+import UsersList from "../components/UsersList";
 
 // #endregion IMPORTS
 
@@ -28,12 +36,42 @@ import PostList from "../components/PostsList";
 
 // itens do menu principal
 const mainMenuItems = [
-  { id: "home", label: "Página inicial", icon: <FiHome size={24} /> },
-  { id: "reels", label: "Reels", icon: <FiVideo size={24} /> },
-  { id: "messages", label: "Mensagens", icon: <FiSend size={24} /> },
-  { id: "search", label: "Pesquisa", icon: <FiSearch size={24} /> },
-  { id: "notifications", label: "Notificações", icon: <FiHeart size={24} /> },
-  { id: "profile", label: "Perfil", icon: <FiUser size={24} /> },
+  {
+    id: "home",
+    label: "Página inicial",
+    icon: <RiHome4Line size={24} />,
+    activeIcon: <RiHome4Fill size={24} />,
+  },
+  {
+    id: "reels",
+    label: "Reels",
+    icon: <RiVideoLine size={24} />,
+    activeIcon: <RiVideoFill size={24} />,
+  },
+  {
+    id: "messages",
+    label: "Mensagens",
+    icon: <RiSendPlaneLine size={24} />,
+    activeIcon: <RiSendPlaneFill size={24} />,
+  },
+  {
+    id: "search",
+    label: "Pesquisa",
+    icon: <RiSearchLine size={24} />,
+    activeIcon: <RiSearchFill size={24} />,
+  },
+  {
+    id: "notifications",
+    label: "Notificações",
+    icon: <RiHeartLine size={24} />,
+    activeIcon: <RiHeartFill size={24} />,
+  },
+  {
+    id: "profile",
+    label: "Perfil",
+    icon: <RiUserLine size={24} />,
+    activeIcon: <RiUserFill size={24} />,
+  },
 ];
 
 // ícone de criação de novo post/storie , etc
@@ -86,13 +124,27 @@ export default function HomePage() {
           </div>
         </main>
 
-        <aside className="space-y-4">
-          <section aria-label="Perfil conectado">
-            {/* Perfil conectado será inserido aqui */}
+        {/* Aside para os usários: usuário logado e sugestões00 */}
+        <aside className="w-full max-w-[320px] pt-2">
+          <section aria-label="Perfil logado">
+            <UsersList users={users} type="logged" />
           </section>
 
-          <section aria-label="Sugestões de usuários">
-            {/* Sugestões de usuários serão inseridas aqui */}
+          <section aria-label="Sugestões de usuários" className="mt-6">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-zinc-500">
+                Sugestões para você
+              </h2>
+
+              <button
+                type="button"
+                className="text-xs font-semibold text-zinc-900"
+              >
+                Ver tudo
+              </button>
+            </div>
+
+            <UsersList users={users} type="suggestion" />
           </section>
         </aside>
       </div>
