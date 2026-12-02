@@ -29,6 +29,11 @@ import PostList from "../components/PostsList";
 // importação dos dados de usuários: usujário logado e sugeridos
 import { users } from "../data/users";
 import UsersList from "../components/UsersList";
+// importação para os dados e componentes de menssagens
+import { messages } from "../data/messages";
+import MessagesButton from "../components/MessagesButton";
+// importação do menu mobile
+import MobileNavigation from "../components/MobileNavigation";
 
 // #endregion IMPORTS
 
@@ -92,7 +97,7 @@ const moreMenuItem = {
 
 export default function HomePage() {
   return (
-    <div className="grid min-h-screen grid-cols-[minmax(240px,1fr)_minmax(0,1000px)_minmax(240px,1fr)] bg-white text-slate-900">
+    <div className="homepage-layout grid min-h-screen grid-cols-1 bg-white text-slate-900 md:grid-cols-[minmax(240px,1fr)_minmax(0,1000px)_minmax(240px,1fr)]">
       {/* carrega o menu lateral de navegação da página do instagram */}
       <SidebarNavigation
         brandIcon={<FiInstagram size={28} />}
@@ -103,15 +108,17 @@ export default function HomePage() {
 
       <div
         className="
-        mx-auto grid w-full 
-        max-w-[1000px] 
-        grid-cols-[minmax(0,4fr)_minmax(0,2fr)] 
-        gap-8 pr-6 py-6"
+        homepage-columns
+        mx-auto grid w-full max-w-[1000px]
+        grid-cols-1 gap-0 px-0 py-0
+        md:grid-cols-[minmax(0,4fr)_minmax(0,2fr)]
+        md:gap-8 md:pr-6 md:py-6
+        "
       >
         {/* conteúdo principal da página: stories e posts, separados por um espço horizontal: tailwind - space-y-6 */}
         <main className="space-y-6">
           {/* div para centralizar os stories e os posts*/}
-          <div className="mx-auto w-full max-w-[600px] space-y-6">
+          <div className="homepage-feed mx-auto w-full max-w-[600px] space-y-6">
             {/* chama o primeiro componente do stories, que monta a barra, passando os dados mocados carregafos no arquivo js stories.js: <stroriesBar /> */}
             <section aria-label="Stories">
               <StoriesBar stories={stories} />
@@ -125,7 +132,7 @@ export default function HomePage() {
         </main>
 
         {/* Aside para os usários: usuário logado e sugestões00 */}
-        <aside className="w-full max-w-[320px] pt-2">
+        <aside className="hidden w-full max-w-[320px] pt-2 md:block">
           <section aria-label="Perfil logado">
             <UsersList users={users} type="logged" />
           </section>
@@ -148,6 +155,13 @@ export default function HomePage() {
           </section>
         </aside>
       </div>
+
+      {/* chamada para o conmponente de menssagens da página  */}
+      <MessagesButton messages={messages} />
+
+      <MobileNavigation
+        loggedUser={users.find((user) => user.type === "logged")}
+      />
 
       <div aria-hidden="true" />
     </div>

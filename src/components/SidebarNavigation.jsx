@@ -40,7 +40,7 @@ export default function SidebarNavigation({
   return (
     <nav
       aria-label="Navegação principal"
-      className="group sticky top-0 flex h-screen w-[72px] flex-col overflow-x-hidden bg-white py-6 transition-[width] duration-200 hover:w-[240px] focus-within:w-[240px]"
+      className="group sticky top-0 flex h-screen w-[72px] flex-col overflow-x-hidden bg-white py-6 transition-[width] duration-200 hover:w-[240px] focus-within:w-[240px] max-md:hidden"
     >
       <a
         href="/"

@@ -39,7 +39,7 @@ export default function PostItem({ post }) {
   return (
     <article className="w-full mx-auto max-w-[470px]">
       {post.headerPlacement === "outside" && (
-        <div className="mb-3">{postHeader}</div>
+        <div className="mb-3 px-3">{postHeader}</div>
       )}
 
       <div className="relative">
@@ -53,7 +53,7 @@ export default function PostItem({ post }) {
           <div className="absolute left-3 top-3">{postHeader}</div>
         )}
       </div>
-      <div className="mt-3 flex items-center justify-between">
+      <div className="mt-3 flex items-center justify-between px-3">
         <div className="flex items-center gap-4">
           <button type="button" className="flex items-center gap-1">
             <FiHeart size={22} />
@@ -76,7 +76,7 @@ export default function PostItem({ post }) {
           <FiBookmark size={22} />
         </button>
       </div>
-      <p className="mt-2 text-sm leading-5">
+      <p className="mt-2 text-sm leading-5 px-3">
         <span className="mr-1 font-semibold">{post.user.username}</span>
         <span>{post.caption}</span>
       </p>
