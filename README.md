@@ -16,7 +16,8 @@ The React Compiler is not enabled on this template because of its impact on dev 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
 projeto de nivelamento da escola DiTech através da simuilação da página do instagram.
-![alt text](image.png)
+![Visualização desktop](./image.png)
+![Visualização mobile](./image_mobile.png)
 
 o projeto está utlizando:
 
@@ -35,4 +36,4 @@ Aprendizado até o momento:
   - o menu pode ser um componente, pois apesar de que em nosso caso, ele não será reutilizado, ele, por si só expressa uma idéia de todo, ele tem uma funcionalidade que somente ele executará... então, facilita na leitura do código estar em um arquivo exclusivo, compartimentando o código.;
   - os stories, os posts, o usuário logado e as sugestões de usuários serem componentes pois podemos criar um componente apenas e reutilizar o mesmo diversas vezes para cada um desses itens
 - entender justamente a complexidade que essa componentização trás, atá que (eu espero que sim) comecemos a enxergar mais facilmente essa construção, pois essa maior complexidade permite diminuir em muito a escrita de código e o tempo de codificação
-- voltar (no meu caso) a desenvolver a lógica e de forma diferente, já quie precisamos imaginar os compoentes que precisaremos construir para poder fazer uma página funcionar... antes, utilizava um componente existente, agora, desenveolvo o componente que precisarei utilizar em determinada página
+- voltar (no meu caso) a desenvolver a lógica e de forma diferente, já que precisamos imaginar os compoentes que precisaremos construir para poder fazer uma página funcionar... antes, utilizava um componente existente, agora, desenveolvo o componente que precisarei utilizar em determinada página
