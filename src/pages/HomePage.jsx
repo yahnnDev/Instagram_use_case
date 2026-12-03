@@ -96,6 +96,10 @@ const moreMenuItem = {
 // #endregion CONSTANTS
 
 export default function HomePage() {
+
+
+
+  
   return (
     <div className="homepage-layout grid min-h-screen grid-cols-1 bg-white text-slate-900 md:grid-cols-[minmax(240px,1fr)_minmax(0,1000px)_minmax(240px,1fr)]">
       {/* carrega o menu lateral de navegação da página do instagram */}
