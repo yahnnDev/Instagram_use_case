@@ -1,32 +1,79 @@
-# Estudo de caso: Instagram
+# Instagram Feed — React Layout Case Study
 
-### O que é:
+A responsive recreation of the Instagram web feed, built with React and Tailwind CSS to practice component architecture, data-driven rendering, and responsive design.
 
-Este projeto emula o interface web do site Instagram
+## Expected Results
 
-### Por que é útil?
+| Mobile                             | Desktop                      |
+| ---------------------------------- | ---------------------------- |
+| ![Mobile view](./image_mobile.png) | ![Desktop view](./image.png) |
 
-É muito útil para que se possa aplicar e enteder muitas técnicas de programação front-end utilizadas no mercado profissional de desenvolvimento Front-end atual!
+> A study project created for portfolio purposes. Not affiliated with Instagram or Meta.
 
-### Resultado esperado:
+## The Challenge
 
-![Visualização desktop](./image.png)
-![Visualização mobile](./image_mobile.png)
+Recreate the main Instagram web feed as faithfully as possible under the following constraints:
 
-### O projeto utliza:
+- No backend or external APIs: all content, including stories, posts, comments, and suggestions, comes from local mock data.
+- Reusable components render stories, posts, and users using props.
+- Story navigation is controlled with state.
+- On screens narrower than 768px, the sidebar is replaced by a fixed bottom navigation bar.
 
-- vite como o provededor/servidor da aplicação com o modelo React;
-- da mesma forma foi instalado o Tailwind para a formtação das páginas;
-- dados mocados em arquivo .js;
+## Features
 
-para executar o projeto, no powershell (terminal do vs code) deve se estar na pasta onde o vite foi instalado e rodar o comando de exexcução:
-"..\projetos\ditech\Nivelamento_Instagram>npm run dev; isso abrirá a aplicação em uma janela do browser, normalmente no endereço: http://localhost:5173/ ou outra porta se a 5173 estiver ocupada;
+- Sidebar navigation with active and hover icon states.
+- Horizontally scrollable stories bar with pagination and gradient story rings.
+- Feed with two image posts, including the author, location, image, action icons, likes, caption, and comments.
+- Logged-in user profile and “Suggestions for you” panel, shown on desktop.
+- Bottom navigation bar on screens narrower than 768px.
 
-### Aprendizado e dificulades até o momento:
+## Tech Stack
 
-- Olhar para o designe e exercitar o ato de enxergar em primeiro lugar a estrutura que determinada página irá possuir e escrever a estrutura básica a ser preenchida passo a passo com as informações necessárias;
-- Entender quando podemos ter um componente ou quando será realmente uma página... ex:
-  - o menu pode ser um componente, pois apesar de que em nosso caso, ele não será reutilizado, ele, por si só expressa uma idéia de todo, ele tem uma funcionalidade que somente ele executará... então, facilita na leitura do código estar em um arquivo exclusivo, compartimentando o código.;
-  - os stories, os posts, o usuário logado e as sugestões de usuários serem componentes pois podemos criar um componente apenas e reutilizar o mesmo diversas vezes para cada um desses itens
-- Entender justamente a complexidade que essa componentização trás, atá que (eu espero que sim) comecemos a enxergar mais facilmente essa construção, pois essa maior complexidade permite diminuir em muito a escrita de código e o tempo de codificação
-- Voltar (no meu caso) a desenvolver a lógica de forma diferente, já que precisamos imaginar os compoentes que precisaremos construir para poder fazer uma página funcionar... antes, utilizava um componente existente, agora, desenveolvo o componente que precisarei utilizar em determinada página
+| Tool           | Purpose                                                           |
+| -------------- | ----------------------------------------------------------------- |
+| React 19       | Component-based UI and data flow through props                    |
+| Vite           | Fast development server and build tool                            |
+| Tailwind CSS 4 | Utility classes and responsive breakpoints directly in the markup |
+| Lucid-react    | Icon library with a consistent set of icons                       |
+| ESLint         | Code quality and consistency                                      |
+
+## Technical Decisions
+
+### 1. Component Structure
+
+Components were created for features with distinct responsibilities, such as the sidebar, and for elements that appear multiple times, such as stories and posts.
+
+The page passes data to these components through props, and each component uses that data to render the appropriate content. For example, the user component receives a prop that identifies whether it should display the logged-in user or a suggested user.
+
+### 2. Data Outside Components
+
+The content displayed in the browser is stored in JavaScript files under `/src/data`, with separate files for different types of content, such as `stories.js` and `posts.js`.
+
+This keeps the data organized by subject and makes it easier to find and update without placing everything in a single large file.
+
+### 3. Layout with Tailwind CSS
+
+Tailwind CSS was chosen because it makes styling quick to write and adjust. Its utility classes also made it easier to implement the layout based on my analysis of Instagram’s design.
+
+## Challenges and What I Learned
+
+- How to analyze a design, identify its structure, and then fill that structure with the content it needs to display.
+- How to decide when to create a component. The sidebar has its own responsibility: it provides navigation to the page’s main actions. Stories, posts, and users appear repeatedly, so reusable components reduce duplicated code.
+- How imports, functions, and rendering work together within a page, and how the code can become more complex as these pieces interact.
+- How to strengthen my problem-solving skills by writing the functions needed to render the page correctly.
+
+## Running Locally
+
+### Requirements
+
+- Node.js and npm
+- React 19+
+- Tailwind CSS 4
+- Lucid-react
+
+### Start the development server
+
+```bash
+npm install
+npm run dev
+```

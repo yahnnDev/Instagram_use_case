@@ -35,7 +35,7 @@ export const users = [
   },
   {
     id: "suggestion-04",
-    name: "a Nunes",
+    name: "Rafaela Nunes",
     username: "rafaela.nunes",
     avatar: "/images/users/sugest_user_04.png",
     type: "suggestion",
