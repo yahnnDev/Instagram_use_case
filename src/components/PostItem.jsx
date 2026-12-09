@@ -6,6 +6,8 @@ import {
   FiBookmark,
 } from "react-icons/fi";
 
+import timeAgo from "../utils/timeAgo";
+
 export default function PostItem({ post }) {
   {
     /* função do cabeçalho onde controla onde os dados do usuário será colocado, dentro ou fora da imagem */
@@ -31,7 +33,7 @@ export default function PostItem({ post }) {
             : "text-sm text-gray-500"
         }
       >
-        {post.postedAt}
+        {timeAgo(post.createdAt)}
       </span>
     </div>
   );

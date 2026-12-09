@@ -10,7 +10,7 @@ export const posts = [
       verified: false,
     },
     headerPlacement: "outside",
-    postedAt: "há 2 horas",
+    createdAt: "2026-12-03T08:00:00-03:00",
     location: "Praia de Ipanema, Rio de Janeiro",
     media: {
       type: "image",
@@ -36,7 +36,7 @@ export const posts = [
       verified: true,
     },
     headerPlacement: "overlay",
-    postedAt: "há 5 horas",
+    createdAt: "2026-12-01T08:00:00-03:00",
     location: "Champs-Élysées, Paris",
     media: {
       type: "image",
