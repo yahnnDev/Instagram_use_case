@@ -26,7 +26,7 @@ export default function PostItem({ post }) {
 
       <span className="font-semibold">{post.user.displayName}</span>
 
-      <span
+      <time
         className={
           post.headerPlacement === "overlay"
             ? "text-sm text-white/80"
@@ -34,7 +34,7 @@ export default function PostItem({ post }) {
         }
       >
         {timeAgo(post.createdAt)}
-      </span>
+      </time>
     </div>
   );
 
