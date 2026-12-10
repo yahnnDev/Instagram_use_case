@@ -11,7 +11,7 @@ export const users = [
   },
   {
     id: "suggestion-01",
-    name: "Bruno Carvalho",
+    name: "Bruno Carvalho da Silva",
     username: "bruno.carvalho",
     avatar: "/images/users/sugest_user_01.png",
     type: "suggestion",
