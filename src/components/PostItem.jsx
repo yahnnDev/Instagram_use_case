@@ -5,8 +5,7 @@ import {
   FiSend,
   FiBookmark,
 } from "react-icons/fi";
-
-import formatCount from "../utils/formatCount";
+import timeAgo from "../utils/timeAgo";
 
 export default function PostItem({ post }) {
   {
@@ -26,15 +25,15 @@ export default function PostItem({ post }) {
 
       <span className="font-semibold">{post.user.displayName}</span>
 
-      <span
+      <time
         className={
           post.headerPlacement === "overlay"
             ? "text-sm text-white/80"
             : "text-sm text-gray-500"
         }
       >
-        {post.postedAt}
-      </span>
+        {timeAgo(post.createdAt)}
+      </time>
     </div>
   );
 
