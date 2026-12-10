@@ -6,6 +6,7 @@ import {
   FiBookmark,
 } from "react-icons/fi";
 import timeAgo from "../utils/timeAgo";
+import formatCount from "../utils/formatCount";
 
 export default function PostItem({ post }) {
   {
