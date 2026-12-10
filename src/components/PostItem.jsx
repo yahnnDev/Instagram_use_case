@@ -5,7 +5,6 @@ import {
   FiSend,
   FiBookmark,
 } from "react-icons/fi";
-
 import timeAgo from "../utils/timeAgo";
 
 export default function PostItem({ post }) {
@@ -59,19 +58,19 @@ export default function PostItem({ post }) {
         <div className="flex items-center gap-4">
           <button type="button" className="flex items-center gap-1">
             <FiHeart size={22} />
-            <span>{post.counts.likes}</span>
+            <span>{formatCount(post.counts.likes)}</span>
           </button>
           <button type="button" className="flex items-center gap-1">
             <FiMessageCircle size={22} />
-            <span>{post.counts.comments}</span>
+            <span>{formatCount(post.counts.comments)}</span>
           </button>
           <button type="button" className="flex items-center gap-1">
             <FiRepeat size={22} />
-            <span>{post.counts.reposts}</span>
+            <span>{formatCount(post.counts.reposts)}</span>
           </button>
           <button type="button" className="flex items-center gap-1">
             <FiSend size={22} />
-            <span>{post.counts.shares}</span>
+            <span>{formatCount(post.counts.shares)}</span>
           </button>
         </div>
         <button type="button" aria-label="Salvar publicação">

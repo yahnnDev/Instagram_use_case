@@ -8,8 +8,11 @@ const STORIES_STEP = 2;
 export default function StoriesBar({ stories }) {
   const [startIndex, setStartIndex] = useState(0);
 
-  // constante com o
+  // as constantes a seguir servem para controlear a navegação entre os stories, garantindo que não ultrapasse os limites do array de stories
   const maxStartIndex = Math.max(0, stories.length - STORIES_PER_PAGE);
+  const canGoNext = startIndex < maxStartIndex;
+  const canGoPrevious = startIndex > 0;
+
   const visibleStories = stories.slice(
     startIndex,
     startIndex + STORIES_PER_PAGE,
@@ -36,7 +39,7 @@ export default function StoriesBar({ stories }) {
             <div key={story.id} className="relative shrink-0">
               <StoryItem story={story} />
 
-              {startIndex === 0 && isLastStory && maxStartIndex > 0 && (
+              {canGoNext && isLastStory && (
                 <button
                   type="button"
                   aria-label="Ver próximos Stories"
@@ -47,7 +50,7 @@ export default function StoriesBar({ stories }) {
                 </button>
               )}
 
-              {startIndex > 0 && isFirstStory && (
+              {canGoPrevious && isFirstStory && (
                 <button
                   type="button"
                   aria-label="Voltar aos Stories anteriores"
