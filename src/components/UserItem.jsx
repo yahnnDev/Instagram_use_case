@@ -1,3 +1,5 @@
+import Avatar from "./Avatar";
+
 export default function UserItem({ user }) {
   const isLoggedUser = user.type === "logged";
 
@@ -10,13 +12,12 @@ export default function UserItem({ user }) {
   return (
     <div className="flex w-full items-center gap-3">
       <div className="h-14 w-14 shrink-0 rounded-full border-2 border-zinc-200 p-0.5">
-        <div className="h-full w-full overflow-hidden rounded-full">
-          <img
-            src={user.avatar}
-            alt={`Foto de perfil de ${user.name}`}
-            className="h-full w-full scale-110 rounded-full object-cover"
-          />
-        </div>
+        <Avatar
+          src={user.avatar}
+          alt={`Foto de perfil de ${user.name}`}
+          size="lg"
+          ring="seen"
+        />
       </div>
 
       <div className="min-w-0 flex-1">

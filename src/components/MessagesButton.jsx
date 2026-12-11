@@ -1,3 +1,5 @@
+import Avatar from "./Avatar";
+
 import { RiSendPlaneLine } from "react-icons/ri";
 
 export default function MessagesButton({ messages }) {
@@ -16,12 +18,14 @@ export default function MessagesButton({ messages }) {
       {visibleSenders.length > 0 && (
         <div className="flex items-center -space-x-2 max-md:hidden">
           {visibleSenders.map((sender) => (
-            <img
+            /* carrega as imagens dos usuários que mandaram mensagens */
+            <Avatar
               key={sender.id}
               src={sender.avatar}
               alt={sender.name}
               title={sender.name}
-              className="h-7 w-7 rounded-full border-2 border-white object-cover"
+              size="sm"
+              className="!h-7 !w-7 border-2 border-white"
             />
           ))}
         </div>
