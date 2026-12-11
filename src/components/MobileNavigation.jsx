@@ -1,3 +1,5 @@
+import Avatar from "./Avatar";
+
 import {
   RiHome4Fill,
   RiSearchLine,
@@ -44,11 +46,8 @@ export default function MobileNavigation({ loggedUser }) {
         aria-label={`Perfil de ${loggedUser.name}`}
         className="flex h-12 w-12 items-center justify-center"
       >
-        <img
-          src={loggedUser.avatar}
-          alt=""
-          className="h-6 w-6 rounded-full object-cover"
-        />
+        {/* carrega a imagem do usuário que fez o post */}
+        <Avatar src={loggedUser.avatar} alt="" size="sm" />
       </button>
     </nav>
   );
