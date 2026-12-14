@@ -13,7 +13,7 @@ export default function PostItem({ post, onLike, onSave }) {
       )}
 
       {/* Faz a chamada da mídia do post (e controla quando o header é overlay)*/}
-      <PostMedia post={post} />
+      <PostMedia post={post} onLike={onLike} />
 
       {/* Faz a chamada para o componente dos botões de curtidas/comentários etc para cada post */}
       <PostActions post={post} onLike={onLike} onSave={onSave} />
