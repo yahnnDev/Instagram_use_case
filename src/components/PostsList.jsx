@@ -1,17 +1,15 @@
-// #region IMPORTS 
+// #region IMPORTS
 import PostItem from "./PostItem";
 
-//#endregion IMPORTS 
+//#endregion IMPORTS
 
-export default function PostsList({ posts }) {
-
-    return (
-        <div className="flex w-full flex-col gap-6">
-            {/* precorre o arry de dados recebido como props para a função */}
-            {posts.map((post) => (
-                <PostItem key={post.id} post={post} />
-            ))}
-
-        </div>
-    );
+export default function PostsList({ posts, onLike, onSave }) {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      {/* precorre o arry de dados recebido como props para a função */}
+      {posts.map((post) => (
+        <PostItem key={post.id} post={post} onLike={onLike} onSave={onSave} />
+      ))}
+    </div>
+  );
 }
