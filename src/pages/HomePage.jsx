@@ -1,8 +1,7 @@
 // #region IMPORTS
-
+import { useState } from "react";
 // import dos icones da sidebar
 import { FiInstagram, FiPlusSquare, FiMenu } from "react-icons/fi";
-
 import {
   RiHome4Line,
   RiVideoLine,
@@ -17,7 +16,6 @@ import {
   RiHeartFill,
   RiUserFill,
 } from "react-icons/ri";
-
 // importação do componente da sidebar
 import SidebarNavigation from "../components/SidebarNavigation";
 // importação dos dados e do componente dos stories
@@ -34,12 +32,12 @@ import { messages } from "../data/messages";
 import MessagesButton from "../components/MessagesButton";
 // importação do menu mobile
 import MobileNavigation from "../components/MobileNavigation";
+// importação das funções de alteração dos estados dos likes e saves
+import { toggleLike, toggleSave } from "../utils/posts";
 
 // #endregion IMPORTS
 
 // #region CONSTANTS
-
-// itens do menu principal
 const mainMenuItems = [
   {
     id: "home",
@@ -96,10 +94,23 @@ const moreMenuItem = {
 // #endregion CONSTANTS
 
 export default function HomePage() {
+  const [feed, setFeed] = useState(posts);
 
+  function handleLike(id) {
+    setFeed((currentFeed) =>
+      currentFeed.map((post) => (post.id === id ? toggleLike(post) : post)),
+    );
+  }
 
+  function handleSave(id) {
+    setFeed((currentFeed) =>
+      currentFeed.map((post) => (post.id === id ? toggleSave(post) : post)),
+    );
+  }
 
-  
+  //* conta a quantidade de posts salvos para exibir no botão de mensagens */
+  const savedCount = feed.filter((post) => post.saved).length;
+
   return (
     <div className="homepage-layout grid min-h-screen grid-cols-1 bg-white text-slate-900 md:grid-cols-[minmax(240px,1fr)_minmax(0,1000px)_minmax(240px,1fr)]">
       {/* carrega o menu lateral de navegação da página do instagram */}
@@ -130,7 +141,7 @@ export default function HomePage() {
 
             {/* chama o primeiro componente dos posts, que recebe os dados mocados */}
             <section aria-label="Feed de publicações">
-              <PostList posts={posts} />
+              <PostList posts={feed} onLike={handleLike} onSave={handleSave} />
             </section>
           </div>
         </main>
@@ -138,7 +149,7 @@ export default function HomePage() {
         {/* Aside para os usários: usuário logado e sugestões00 */}
         <aside className="hidden w-full max-w-[320px] pt-2 md:block">
           <section aria-label="Perfil logado">
-            <UsersList users={users} type="logged" />
+            <UsersList users={users} savedCount={savedCount} type="logged" />
           </section>
 
           <section aria-label="Sugestões de usuários" className="mt-6">

@@ -3,7 +3,7 @@ import PostMedia from "./post/PostMedia";
 import PostActions from "./post/PostActions";
 import PostCaption from "./post/PostCaption";
 
-export default function PostItem({ post }) {
+export default function PostItem({ post, onLike, onSave }) {
   return (
     <article className="w-full mx-auto max-w-[470px]">
       {post.headerPlacement === "outside" && (
@@ -16,7 +16,7 @@ export default function PostItem({ post }) {
       <PostMedia post={post} />
 
       {/* Faz a chamada para o componente dos botões de curtidas/comentários etc para cada post */}
-      <PostActions post={post} />
+      <PostActions post={post} onLike={onLike} onSave={onSave} />
 
       {/* Faz a chamada para o componente da legenda do post */}
       <PostCaption post={post} />

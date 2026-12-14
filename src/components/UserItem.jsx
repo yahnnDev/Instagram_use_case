@@ -1,6 +1,6 @@
 import Avatar from "./Avatar";
 
-export default function UserItem({ user }) {
+export default function UserItem({ user, savedCount }) {
   const isLoggedUser = user.type === "logged";
 
   const mutualFriends = user.mutual_friends ?? [];
@@ -26,7 +26,7 @@ export default function UserItem({ user }) {
         </p>
 
         <p className="truncate text-xs text-zinc-500">
-          {isLoggedUser ? user.name : subtitle}
+          {isLoggedUser ? `${user.name} · ${savedCount} salvos` : subtitle}
         </p>
       </div>
 
