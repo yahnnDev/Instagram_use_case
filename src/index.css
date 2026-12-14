@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+@theme {
+  --animate-heart-pop: heart-pop 700ms ease-out both;
+
+  @keyframes heart-pop {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    35% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  --animate-heart-static: heart-static 700ms steps(1, end) both;
+
+  @keyframes heart-static {
+    0%,
+    99% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+}
