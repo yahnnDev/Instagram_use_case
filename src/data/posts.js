@@ -25,7 +25,7 @@ export const posts = [
       saves: 320,
     },
     caption:
-      "Um fim de tarde no Rio para recarregar as energias antes do próximo treino. 🌊☀️",
+      "Um fim de tarde no Rio para recarregar as energias antes do próximo treino. É sempre assim que me energizo! Não falha nunca, me deixa sempre em um estado de paz e pronto pra dar tudo no tatame! 🌊☀️",
   },
   {
     id: "post-kyra-paris",
