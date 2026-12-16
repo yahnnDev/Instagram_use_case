@@ -29,7 +29,7 @@ export default function PostActions({ post, onLike, onSave }) {
 
         <button type="button" className="flex items-center gap-1">
           <FiMessageCircle size={22} />
-          <span>{formatCount(post.counts.comments)}</span>
+          <span>{formatCount(post.comments.length)}</span>
         </button>
 
         <button type="button" className="flex items-center gap-1">

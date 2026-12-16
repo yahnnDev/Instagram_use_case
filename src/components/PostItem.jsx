@@ -2,6 +2,7 @@ import PostHeader from "./post/PostHeader";
 import PostMedia from "./post/PostMedia";
 import PostActions from "./post/PostActions";
 import PostCaption from "./post/PostCaption";
+import PostComments from "./post/PostComments";
 
 export default function PostItem({ post, onLike, onSave }) {
   return (
@@ -20,6 +21,9 @@ export default function PostItem({ post, onLike, onSave }) {
 
       {/* Faz a chamada para o componente da legenda do post */}
       <PostCaption post={post} />
+
+      {/* Faz a chamada para os comentários de usuários no post do author logado */}
+      <PostComments post={post} />
     </article>
   );
 }
