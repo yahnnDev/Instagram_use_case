@@ -26,6 +26,20 @@ export const posts = [
     },
     caption:
       "Um fim de tarde no Rio para recarregar as energias antes do próximo treino. É sempre assim que me energizo! Não falha nunca, me deixa sempre em um estado de paz e pronto pra dar tudo no tatame! 🌊☀️",
+    comments: [
+      {
+        id: "comment-mica-1",
+        username: "ana.silva",
+        text: "Que lugar lindo!",
+        createdAt: "2026-12-03T09:10:00-03:00",
+      },
+      {
+        id: "comment-mica-2",
+        username: "joao.lima",
+        text: "Energia boa antes do treino!",
+        createdAt: "2026-12-03T09:25:00-03:00",
+      },
+    ],
   },
   {
     id: "post-kyra-paris",
@@ -52,5 +66,43 @@ export const posts = [
     },
     caption:
       "Paris com 0 °C e o Arco do Triunfo ao fundo. Valeu cada camada de roupa! 🥶🇫🇷",
+    comments: [
+      {
+        id: "comment-kyra-1",
+        username: "marina.rj",
+        text: "Paris fica ainda mais bonita no inverno!",
+        createdAt: "2026-12-01T09:15:00-03:00",
+      },
+      {
+        id: "comment-kyra-2",
+        username: "paula.gracie",
+        text: "Adorei o passeio!",
+        createdAt: "2026-12-01T09:30:00-03:00",
+      },
+      {
+        id: "comment-kyra-3",
+        username: "leo.bjj",
+        text: "Que vista incrível.",
+        createdAt: "2026-12-01T09:45:00-03:00",
+      },
+      {
+        id: "comment-kyra-4",
+        username: "bia.martins",
+        text: "Esse casaco parece bem quentinho!",
+        createdAt: "2026-12-01T10:00:00-03:00",
+      },
+      {
+        id: "comment-kyra-5",
+        username: "rafael.souza",
+        text: "Saudades de Paris.",
+        createdAt: "2026-12-01T10:15:00-03:00",
+      },
+      {
+        id: "comment-kyra-6",
+        username: "clara.pereira",
+        text: "Aproveita muito a viagem!",
+        createdAt: "2026-12-01T10:30:00-03:00",
+      },
+    ],
   },
 ];
