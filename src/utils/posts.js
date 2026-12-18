@@ -11,3 +11,10 @@ export function toggleSave(post) {
     saved: !post.saved,
   };
 }
+
+export function addComment(post, comment) {
+  return {
+    ...post,
+    comments: [...post.comments, comment],
+  };
+}
