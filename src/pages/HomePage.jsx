@@ -1,6 +1,6 @@
 // #region IMPORTS
 import { useState } from "react";
-// import dos icones da sidebar
+// Import sidebar icons
 import { FiInstagram, FiPlusSquare, FiMenu } from "react-icons/fi";
 import {
   RiHome4Line,
@@ -16,24 +16,24 @@ import {
   RiHeartFill,
   RiUserFill,
 } from "react-icons/ri";
-// importação do componente da sidebar
+// Import the sidebar component
 import SidebarNavigation from "../components/SidebarNavigation";
-// importação dos dados e do componente dos stories
+// Import story data and the stories component
 import { stories } from "../data/stories";
 import StoriesBar from "../components/StoriesBar";
-// importação dos dados e do componente de posts
+// Import post data and the post list component
 import { posts } from "../data/posts";
 import PostList from "../components/PostsList";
-// importação dos dados de usuários: usujário logado e sugeridos
+// Import data for the logged-in user and suggested users
 import { users } from "../data/users";
 import UsersList from "../components/UsersList";
-// importação para os dados e componentes de menssagens
+// Import message data and the messages component
 import { messages } from "../data/messages";
 import MessagesButton from "../components/MessagesButton";
-// importação do menu mobile
+// Import the mobile navigation component
 import MobileNavigation from "../components/MobileNavigation";
-// importação das funções de alteração dos estados dos likes e saves
-import { toggleLike, toggleSave } from "../utils/posts";
+// Import helpers for toggling likes and saves and adding comments
+import { addComment, toggleLike, toggleSave } from "../utils/posts";
 
 // #endregion IMPORTS
 
@@ -77,14 +77,14 @@ const mainMenuItems = [
   },
 ];
 
-// ícone de criação de novo post/storie , etc
+// Create menu item for posts, stories, and other content
 const createMenuItem = {
   id: "create",
   label: "Criar publicação",
   icon: <FiPlusSquare size={24} />,
 };
 
-// ícone do menu, mais
+// More menu item
 const moreMenuItem = {
   id: "more",
   label: "Mais",
@@ -94,7 +94,10 @@ const moreMenuItem = {
 // #endregion CONSTANTS
 
 export default function HomePage() {
+  // State for feed posts, including like and save updates
   const [feed, setFeed] = useState(posts);
+  // Find the logged-in user in the users array
+  const loggedUser = users.find((user) => user.type === "logged");
 
   function handleLike(id) {
     setFeed((currentFeed) =>
@@ -108,12 +111,26 @@ export default function HomePage() {
     );
   }
 
-  //* conta a quantidade de posts salvos para exibir no botão de mensagens */
+  function handleComment(postId, text) {
+    const newComment = {
+      id: crypto.randomUUID(),
+      username: loggedUser.username,
+      text,
+      createdAt: new Date().toISOString(),
+    };
+    setFeed((currentFeed) =>
+      currentFeed.map((post) =>
+        post.id === postId ? addComment(post, newComment) : post,
+      ),
+    );
+  }
+
+  // Count saved posts for the messages button
   const savedCount = feed.filter((post) => post.saved).length;
 
   return (
     <div className="homepage-layout grid min-h-screen grid-cols-1 bg-white text-slate-900 md:grid-cols-[minmax(240px,1fr)_minmax(0,1000px)_minmax(240px,1fr)]">
-      {/* carrega o menu lateral de navegação da página do instagram */}
+      {/* Render the Instagram sidebar navigation. */}
       <SidebarNavigation
         brandIcon={<FiInstagram size={28} />}
         items={mainMenuItems}
@@ -130,23 +147,23 @@ export default function HomePage() {
         md:gap-8 md:pr-6 md:py-6
         "
       >
-        {/* conteúdo principal da página: stories e posts, separados por um espço horizontal: tailwind - space-y-6 */}
+        {/* Main content: stories and posts, separated with Tailwind space-y-6. */}
         <main className="space-y-6">
-          {/* div para centralizar os stories e os posts*/}
+          {/* Center the stories and posts. */}
           <div className="homepage-feed mx-auto w-full max-w-[600px] space-y-6">
-            {/* chama o primeiro componente do stories, que monta a barra, passando os dados mocados carregafos no arquivo js stories.js: <stroriesBar /> */}
+            {/* Render the stories bar with data from stories.js. */}
             <section aria-label="Stories">
               <StoriesBar stories={stories} />
             </section>
 
-            {/* chama o primeiro componente dos posts, que recebe os dados mocados */}
+            {/* Render the post list with mock data. */}
             <section aria-label="Feed de publicações">
-              <PostList posts={feed} onLike={handleLike} onSave={handleSave} />
+              <PostList posts={feed} onLike={handleLike} onSave={handleSave} onComment={handleComment} />
             </section>
           </div>
         </main>
 
-        {/* Aside para os usários: usuário logado e sugestões00 */}
+        {/* Sidebar with the logged-in user and suggestions. */}
         <aside className="hidden w-full max-w-[320px] pt-2 md:block">
           <section aria-label="Perfil logado">
             <UsersList users={users} savedCount={savedCount} type="logged" />
@@ -171,7 +188,7 @@ export default function HomePage() {
         </aside>
       </div>
 
-      {/* chamada para o conmponente de menssagens da página  */}
+      {/* Render the messages button. */}
       <MessagesButton messages={messages} />
 
       <MobileNavigation

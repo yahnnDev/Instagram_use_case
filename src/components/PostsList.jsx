@@ -3,12 +3,18 @@ import PostItem from "./PostItem";
 
 //#endregion IMPORTS
 
-export default function PostsList({ posts, onLike, onSave }) {
+export default function PostsList({ posts, onLike, onSave, onComment }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      {/* precorre o arry de dados recebido como props para a função */}
+      {/* Render one PostItem for each post received through props. */}
       {posts.map((post) => (
-        <PostItem key={post.id} post={post} onLike={onLike} onSave={onSave} />
+        <PostItem
+          key={post.id}
+          post={post}
+          onLike={onLike}
+          onSave={onSave}
+          onComment={onComment}
+        />
       ))}
     </div>
   );

@@ -3,8 +3,9 @@ import PostMedia from "./post/PostMedia";
 import PostActions from "./post/PostActions";
 import PostCaption from "./post/PostCaption";
 import PostComments from "./post/PostComments";
+import CommentForm from "./post/CommentForm";
 
-export default function PostItem({ post, onLike, onSave }) {
+export default function PostItem({ post, onLike, onSave, onComment }) {
   return (
     <article className="w-full mx-auto max-w-[470px]">
       {post.headerPlacement === "outside" && (
@@ -13,17 +14,20 @@ export default function PostItem({ post, onLike, onSave }) {
         </div>
       )}
 
-      {/* Faz a chamada da mídia do post (e controla quando o header é overlay)*/}
+      {/* Render the post media and handle an overlaid header. */}
       <PostMedia post={post} onLike={onLike} />
 
-      {/* Faz a chamada para o componente dos botões de curtidas/comentários etc para cada post */}
+      {/* Render the action buttons for this post. */}
       <PostActions post={post} onLike={onLike} onSave={onSave} />
 
-      {/* Faz a chamada para o componente da legenda do post */}
+      {/* Render the post caption. */}
       <PostCaption post={post} />
 
-      {/* Faz a chamada para os comentários de usuários no post do author logado */}
+      {/* Render the comments for this post. */}
       <PostComments post={post} />
+
+      {/* Render the comment form. */}
+      <CommentForm post={post} onComment={onComment} />
     </article>
   );
 }
